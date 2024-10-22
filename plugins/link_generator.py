@@ -35,7 +35,6 @@ async def batch(client: Client, message: Message):
 
     string = f"get-{f_msg_id * abs(client.db_channel.id)}-{s_msg_id * abs(client.db_channel.id)}"
     base64_string = await encode(string)
-  #  link = f"https://t.me/{client.username}?start={base64_string}"
     link = f"https://aklinksz1206.blogspot.com/2024/10/alex-movies-bot.html?start={base64_string}"
 
     
@@ -60,7 +59,6 @@ async def link_generator(client: Client, message: Message):
             continue
 
     base64_string = await encode(f"get-{msg_id * abs(client.db_channel.id)}")
-  #  link = f"https://t.me/{client.username}?start={base64_string}"
     link = f"https://aklinksz1206.blogspot.com/2024/10/alex-movies-bot.html?start={base64_string}"
     
     reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton("🔁 Share URL", url=f'https://telegram.me/share/url?url={link}')]])
