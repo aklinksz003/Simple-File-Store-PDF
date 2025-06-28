@@ -1,7 +1,7 @@
 from pyrogram import Client, filters
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 from bot import Bot
-from config import ADMINS, CHANNEL_ID
+from config import ADMINS, CHANNEL_ID, LOG_CHANNEL
 from helper_func import encode, get_message_id
 import re
 
@@ -39,17 +39,17 @@ async def batch_handler(client: Client, message: Message):
 
         copied_ids = []
         for msg in messages_to_copy:
-            copied = await msg.copy(CHANNEL_ID)
+            copied = await msg.copy(LOG_CHANNEL)
             copied_ids.append(copied.id)
 
         # Send the list of new IDs to DB_CHANNEL
         id_list_text = " ".join(str(mid) for mid in copied_ids)
-        await client.send_message(CHANNEL_ID, f"🗂️ New Batch Stored\nMessage IDs:\n{id_list_text}")
+        await client.send_message(LOG_CHANNEL, f"🗂️ New Batch Stored\nMessage IDs:\n{id_list_text}")
 
         # Generate encoded batch link
         start_id = copied_ids[0]
         end_id = copied_ids[-1]
-        encoded = await encode(f"get-{start_id * abs(CHANNEL_ID)}-{end_id * abs(CHANNEL_ID)}")
+        encoded = await encode(f"get-{start_id * abs(LOG_CHANNEL)}-{end_id * abs(LOG_CHANNEL)}")
         link = f"https://aklinksz1206.blogspot.com/2024/10/alex-movies-bot.html?start={encoded}"
 
         reply_markup = InlineKeyboardMarkup([
