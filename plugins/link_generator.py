@@ -39,7 +39,7 @@ async def batch_handler(client: Client, message: Message):
 
         copied_ids = []
         for msg in messages_to_copy:
-            copied = await msg.copy(LOG_CHANNEL)
+            copied = await msg.copy(CHANNEL_ID)
             copied_ids.append(copied.id)
 
         # Send the list of new IDs to DB_CHANNEL
