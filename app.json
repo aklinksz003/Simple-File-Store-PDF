@@ -1,80 +1,90 @@
 {
   "name": "File Sharing Premium Bot",
-  "description": "Telegram File Sharing Premium Bot Bot ",
+  "description": "Telegram File Sharing Premium Bot for batch links, MongoDB-based user management, and protected file sharing.",
   "logo": "https://graph.org/file/2f461540c83b362772714.jpg",
-  "keywords": ["File Sharing Premium Bot", "Mongo DB"],    
+  "keywords": ["File Sharing Premium Bot", "Mongo DB", "Telegram", "Python"],
   "repository": "https://github.com/JishuDeveloper/File-Sharing-Bot",
   "success_url": "https://t.me/Madflix_Bots",
   "env": {
-      "API_ID": {
-          "description": "Your APP ID From my.telegram.org ",
-          "value": "",
-          "required": true
-      },
-      "API_HASH": {
-          "description": "Your API Hash From my.telegram.org ",
-          "value": "",
-          "required": true
-      },
-      "BOT_TOKEN": {
-          "description": "Your Bot Token From @BotFather",
-          "value": "",
-          "required": true
-      },
-      "OWNER_ID": {
-        "description":"Add Your User ID here",
-        "value": "",
-        "required": true
-      },
-      "CHANNEL_ID": {
-          "description":"Make a channel (database channel), then make the bot as admin in channel, and it's id",
-          "value": "",
-          "required": true          
-      },
-      "FORCE_SUB_CHANNEL": {
-        "description": "id of the channel or group, if you want enable force sub feature else put 0",
-        "value": "0",
-        "required": false
-      },
-      "DB_URL": {
-          "description": "Your Mongo DB Database URL",
-          "value": "",
-          "required": true
-      },
-      "DB_NAME":{ 
-          "description":"Your Mongo DB Database Name",
-          "value": "madflixbotz",
-          "required": false
-      },
-      "START_MESSAGE": {
-        "description": "Optional: start message of bot, use HTML parsemode format",
-        "value": "Hello {mention}\n\nI Can Store Private Files In Specified Channel And Other Users Can Access It From Special Link.",
-        "required": false
-      },
-      "FORCE_SUB_MESSAGE": {
-        "description": "Optional: Force Sub message of bot, use HTML parsemode format",
-        "value": "Hello {mention}\n\n<b>You Need To Join In My Channel To Use Me\n\nKindly Please Join Channel</b>",
-        "required": false
-      },
-      "ADMINS": {
-        "description": "A space separated list of user_ids of Admins, they can only create links",
-        "value": "",
-        "required": false
-      },
-      "PROTECT_CONTENT": {
-        "description": "Protect contents from getting forwarded",
-        "value": "False",
-        "required": false
-      },
-      "FILE_AUTO_DELETE": {
-        "description": "auto delete in seconds",
-        "value": "600",
-        "required": false
-      }
+    "API_ID": {
+      "description": "Your APP ID from https://my.telegram.org",
+      "value": "",
+      "required": true
+    },
+    "API_HASH": {
+      "description": "Your API HASH from https://my.telegram.org",
+      "value": "",
+      "required": true
+    },
+    "BOT_TOKEN": {
+      "description": "Your bot token from @BotFather",
+      "value": "",
+      "required": true
+    },
+    "OWNER_ID": {
+      "description": "Your Telegram user ID (used as admin)",
+      "value": "",
+      "required": true
+    },
+    "CHANNEL_ID": {
+      "description": "Database channel ID (e.g., -1001234567890)",
+      "value": "",
+      "required": true
+    },
+    "LOG_CHANNEL": {
+      "description": "Log channel ID for storing batch ID references (same format: -100...)",
+      "value": "",
+      "required": true
+    },
+    "FORCE_SUB_CHANNEL": {
+      "description": "Optional: ID of a channel users must join (or 0 to disable)",
+      "value": "0",
+      "required": false
+    },
+    "DB_URL": {
+      "description": "MongoDB connection URI (use MongoDB Atlas or your own cluster)",
+      "value": "",
+      "required": true
+    },
+    "DB_NAME": {
+      "description": "MongoDB database name (can be left as 'madflixbotz')",
+      "value": "madflixbotz",
+      "required": false
+    },
+    "START_MSG": {
+      "description": "Start message (use HTML formatting and variables like {mention})",
+      "value": "Hello {mention}\n\nI Can Store Private Files In Specified Channel And Other Users Can Access It From Special Link.",
+      "required": false
+    },
+    "FORCE_MSG": {
+      "description": "Force subscription message (HTML supported)",
+      "value": "Hello {mention}\n\n<b>You Need To Join In My Channel To Use Me\n\nKindly Please Join Channel</b>",
+      "required": false
+    },
+    "ADMINS": {
+      "description": "Space-separated Telegram user IDs (admins who can use /batch etc.)",
+      "value": "",
+      "required": false
+    },
+    "PROTECT_CONTENT": {
+      "description": "true or false - prevents message forwarding for copied files",
+      "value": "false",
+      "required": false
+    },
+    "FILE_AUTO_DELETE": {
+      "description": "Seconds to auto-delete sent files after delivery",
+      "value": "600",
+      "required": false
+    },
+    "DISABLE_CHANNEL_BUTTON": {
+      "description": "true/false - disable share button under files in channel",
+      "value": "false",
+      "required": false
+    }
   },
   "buildpacks": [
-      {
-          "url": "heroku/python"
-      }
+    {
+      "url": "heroku/python"
+    }
   ]
 }
