@@ -1,5 +1,5 @@
-import os, asyncio, humanize, re
-from pyrogram import Client, filters, __version__
+import os, asyncio, humanize
+from pyrogram import Client, filters
 from pyrogram.enums import ParseMode
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
 from pyrogram.errors import FloodWait, UserIsBlocked, InputUserDeactivated
@@ -8,8 +8,7 @@ from config import ADMINS, FORCE_MSG, START_MSG, CUSTOM_CAPTION, DISABLE_CHANNEL
 from helper_func import subscribed
 from database.database import add_user, del_user, full_userbase, present_user
 
-madflixofficials = FILE_AUTO_DELETE
-file_auto_delete = humanize.naturaldelta(madflixofficials)
+file_auto_delete = humanize.naturaldelta(FILE_AUTO_DELETE)
 
 
 @Bot.on_message(filters.command('start') & filters.private & subscribed)
@@ -32,17 +31,12 @@ async def start_command(client: Client, message: Message):
 
         try:
             log_msg = await client.get_messages(LOG_CHANNEL, batch_id)
-            match = re.search(r"Message IDs:\n(.+)", log_msg.text)
-            if not match:
-                return await temp_msg.edit("❌ Couldn't extract file IDs from batch.")
-            
-            id_list = match.group(1).strip().split()
-            ids = [int(mid) for mid in id_list]
+            id_list = log_msg.text.strip().split()
+            ids = [int(mid) for mid in id_list if mid.isdigit()]
         except Exception as e:
             return await temp_msg.edit(f"❌ Error reading batch:\n<code>{str(e)}</code>")
 
         await temp_msg.delete()
-
         madflix_msgs = []
 
         for mid in ids:
@@ -75,7 +69,6 @@ async def start_command(client: Client, message: Message):
                 print(f"Error sending msg {mid}: {e}")
                 continue
 
-        # Notify user
         k = await client.send_message(
             chat_id=message.chat.id,
             text=f"<b>❗️ <u>IMPORTANT</u> ❗️</b>\n\nThis Video / File Will Be Deleted In {file_auto_delete} (Due To Copyright Issues).\n\n📌 Please Forward This Video / File To Somewhere Else And Start Downloading There."
@@ -84,7 +77,6 @@ async def start_command(client: Client, message: Message):
         asyncio.create_task(delete_files(madflix_msgs, client, k))
         return
 
-    # If no start param — show welcome
     reply_markup = InlineKeyboardMarkup(
         [
             [
@@ -185,7 +177,6 @@ async def send_text(client: Bot, message: Message):
         await msg.delete()
 
 
-# Function to handle file deletion
 async def delete_files(messages, client, k):
     await asyncio.sleep(FILE_AUTO_DELETE)
     for msg in messages:
