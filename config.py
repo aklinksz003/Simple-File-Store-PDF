@@ -46,7 +46,7 @@ CUSTOM_CAPTION = os.environ.get("CUSTOM_CAPTION",
     '''<b>════════════════════<br>
 ✮ 𝐅𝐈𝐋𝐄 𝐍𝐀𝐌𝐄 : <a href="https://t.me/Aklinksz"><blockquote>{filename}</blockquote></a><br>
 ════════════════════<br>
-🄰🄺🄻🄸🄽🄺🅂🅉 - 🅽🅴🆃🆆🅾🆁🅺<br>
+          𝐀𝐊𝐋𝐈𝐍𝐊𝐒𝐙 <br>
 ════════════════════<br>
 SHARE AND SUPPORT US 💖<br>
 ❯ @AKLINKSZ ❦ ❮</b>'''
