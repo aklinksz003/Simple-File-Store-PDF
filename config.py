@@ -42,15 +42,16 @@ except ValueError:
 
 
 
-
-CUSTOM_CAPTION = os.environ.get("CUSTOM_CAPTION", "<b>════════════════════
-✮ 𝐅𝐈𝐋𝐄 𝐍𝐀𝐌𝐄 : <a href="https://t.me/Aklinksz"><blockquote> {file_name} </blockquote> </a>
-⛥ 𝐅𝐈𝐋𝐄 𝐒𝐈𝐙𝐄 : {file_size}
-════════════════════
-🄰🄺🄻🄸🄽🄺🅂🅉 - 🅽🅴🆃🆆🅾🆁🅺
-════════════════════
-SHARE AND SUPPORT US 💖
-❯ @AKLINKSZ ❦ ❮</b>")
+CUSTOM_CAPTION = os.environ.get("CUSTOM_CAPTION", 
+    '''<b>════════════════════<br>
+✮ 𝐅𝐈𝐋𝐄 𝐍𝐀𝐌𝐄 : <a href="https://t.me/Aklinksz"><blockquote>{file_name}</blockquote></a><br>
+⛥ 𝐅𝐈𝐋𝐄 𝐒𝐈𝐙𝐄 : {file_size}<br>
+════════════════════<br>
+🄰🄺🄻🄸🄽🄺🅂🅉 - 🅽🅴🆃🆆🅾🆁🅺<br>
+════════════════════<br>
+SHARE AND SUPPORT US 💖<br>
+❯ @AKLINKSZ ❦ ❮</b>'''
+)
 
 PROTECT_CONTENT = True if os.environ.get('PROTECT_CONTENT', "False") == "True" else False
 
