@@ -15,6 +15,7 @@ async def batch_handler(client: Client, message: Message):
         first_link = args[1]
         last_link = args[2]
 
+        # Extract channel id and message ids
         def extract(link):
             match = re.search(r"(?:https?://)?t\.me/c/(\d+)/(\d+)", link)
             if not match:
@@ -41,12 +42,11 @@ async def batch_handler(client: Client, message: Message):
             copied = await msg.copy(CHANNEL_ID)
             copied_ids.append(copied.id)
 
+        # Log the copied message IDs in the LOG_CHANNEL
         id_list_text = " ".join(str(mid) for mid in copied_ids)
+        log_msg = await client.send_message(LOG_CHANNEL, f"🗂️ New Batch Stored\nMessage IDs:\n{id_list_text}")
 
-        # ✅ Log only message IDs without any extra text
-        log_msg = await client.send_message(LOG_CHANNEL, id_list_text)
-
-        # Use log message ID as batch ID in the link
+        # Use log message ID as the batch_id in the link
         batch_id = log_msg.id
         link = f"https://aklinksz1206.blogspot.com/2024/10/alex-movies-bot.html?start={batch_id}"
 
@@ -57,6 +57,7 @@ async def batch_handler(client: Client, message: Message):
 
     except Exception as e:
         await message.reply(f"❌ Error: `{str(e)}`")
+
 
 @Bot.on_message(filters.private & filters.user(ADMINS) & filters.command('genlink'))
 async def link_generator(client: Client, message: Message):
