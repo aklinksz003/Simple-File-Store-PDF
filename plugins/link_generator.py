@@ -32,13 +32,14 @@ async def batch_handler(client: Client, message: Message):
 
         messages_to_copy = []
         for msg_id in range(msg_id_1, msg_id_2 + 1):
-            try:
-                msg = await client.get_messages(chat_id_1, msg_id)
-                if msg and not msg.empty and not msg.service:
-                    messages_to_copy.append(msg)
-            except FloodWait as e:
-                await asyncio.sleep(e.x)
-                continue
+            while True:
+                try:
+                    msg = await client.get_messages(chat_id_1, msg_id)
+                    if msg and not msg.empty and not msg.service:
+                        messages_to_copy.append(msg)
+                    break
+                except FloodWait as e:
+                    await asyncio.sleep(e.value)
 
         if not messages_to_copy:
             return await message.reply("⚠️ No messages found in the given range.")
@@ -51,7 +52,7 @@ async def batch_handler(client: Client, message: Message):
                     copied_ids.append(copied.id)
                     break
                 except FloodWait as e:
-                    await asyncio.sleep(e.x)
+                    await asyncio.sleep(e.value)
                 except Exception:
                     break
 
@@ -98,10 +99,11 @@ async def link_generator(client: Client, message: Message):
                     copied = await original_msg.copy(CHANNEL_ID)
                     break
                 except FloodWait as e:
-                    await asyncio.sleep(e.x)
+                    await asyncio.sleep(e.value)
 
             log_msg = await client.send_message(LOG_CHANNEL, f"{copied.id}")
             batch_id = log_msg.id
+
         except Exception as e:
             return await message.reply(f"❌ Error: `{str(e)}`")
 
