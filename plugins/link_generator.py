@@ -3,7 +3,9 @@ from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 from bot import Bot
 from config import ADMINS, CHANNEL_ID, LOG_CHANNEL
 from helper_func import get_message_id
-import re
+from pyrogram.errors import FloodWait
+import asyncio, re
+
 
 @Client.on_message(filters.private & filters.user(ADMINS) & filters.command('batch'))
 async def batch_handler(client: Client, message: Message):
@@ -30,17 +32,28 @@ async def batch_handler(client: Client, message: Message):
 
         messages_to_copy = []
         for msg_id in range(msg_id_1, msg_id_2 + 1):
-            msg = await client.get_messages(chat_id_1, msg_id)
-            if msg and not msg.empty and not msg.service:
-                messages_to_copy.append(msg)
+            try:
+                msg = await client.get_messages(chat_id_1, msg_id)
+                if msg and not msg.empty and not msg.service:
+                    messages_to_copy.append(msg)
+            except FloodWait as e:
+                await asyncio.sleep(e.x)
+                continue
 
         if not messages_to_copy:
             return await message.reply("⚠️ No messages found in the given range.")
 
         copied_ids = []
         for msg in messages_to_copy:
-            copied = await msg.copy(CHANNEL_ID)
-            copied_ids.append(copied.id)
+            while True:
+                try:
+                    copied = await msg.copy(CHANNEL_ID)
+                    copied_ids.append(copied.id)
+                    break
+                except FloodWait as e:
+                    await asyncio.sleep(e.x)
+                except Exception:
+                    break
 
         # Log the copied message IDs in the LOG_CHANNEL
         id_list_text = " ".join(str(mid) for mid in copied_ids)
@@ -73,17 +86,28 @@ async def link_generator(client: Client, message: Message):
             return
 
         msg_id = await get_message_id(client, channel_message)
-        if msg_id:
-            break
-        else:
+        if not msg_id:
             await channel_message.reply("❌ Error\n\nThis message is not from the DB Channel or link is invalid.", quote=True)
             continue
 
-    # Use the DB log message ID directly
-    batch_id = msg_id
-    link = f"https://aklinksz1206.blogspot.com/2024/10/alex-movies-bot.html?start={batch_id}"
+        try:
+            original_msg = await client.get_messages(client.db_channel.id, msg_id)
 
-    reply_markup = InlineKeyboardMarkup([
-        [InlineKeyboardButton("🔁 Share URL", url=f'https://telegram.me/share/url?url={link}')]
-    ])
-    await channel_message.reply_text(f"<b>✅ Here is your Link</b>\n\n{link}", quote=True, reply_markup=reply_markup)
+            while True:
+                try:
+                    copied = await original_msg.copy(CHANNEL_ID)
+                    break
+                except FloodWait as e:
+                    await asyncio.sleep(e.x)
+
+            log_msg = await client.send_message(LOG_CHANNEL, f"{copied.id}")
+            batch_id = log_msg.id
+        except Exception as e:
+            return await message.reply(f"❌ Error: `{str(e)}`")
+
+        link = f"https://aklinksz1206.blogspot.com/2024/10/alex-movies-bot.html?start={batch_id}"
+
+        reply_markup = InlineKeyboardMarkup([
+            [InlineKeyboardButton("🔁 Share URL", url=f'https://telegram.me/share/url?url={link}')]
+        ])
+        return await channel_message.reply_text(f"<b>✅ Here is your Link</b>\n\n{link}", quote=True, reply_markup=reply_markup)
