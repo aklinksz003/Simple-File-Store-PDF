@@ -58,7 +58,7 @@ async def batch_handler(client: Client, message: Message):
 
         # Log the copied message IDs in the LOG_CHANNEL
         id_list_text = " ".join(str(mid) for mid in copied_ids)
-        log_msg = await client.send_message(LOG_CHANNEL, f"🗂️ New Batch Stored\nMessage IDs:\n{id_list_text}")
+        log_msg = await client.send_message(LOG_CHANNEL, f"🗂️ New Batch Stored\nMessage IDs:\n\n{id_list_text}")
 
         # Use log message ID as the batch_id in the link
         batch_id = log_msg.id
