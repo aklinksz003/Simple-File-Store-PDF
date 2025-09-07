@@ -32,7 +32,7 @@ async def start_command(client: Client, message: Message):
 
         try:
             log_msg = await client.get_messages(LOG_CHANNEL, batch_id)
-            match = re.search(r"Message IDs:\n(.+)", log_msg.text)
+            match = re.search(r"Message IDs:\n\n(.+)", log_msg.text, re.DOTALL)
             if not match:
                 return await temp_msg.edit("❌ Couldn't extract file IDs from batch.")
             
